@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prasoon Agarwal – Portfolio</title>
+<title>Prasoon Agrawal – Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,900&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
@@ -142,6 +142,12 @@ h2.t{margin:0;font-weight:500;font-size:3.6vw;line-height:1;letter-spacing:-.02e
 #player{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:4vw;border:0;background:#080808;color:white;cursor:auto}
 #player[open]{display:grid;place-items:center}#player::backdrop{background:#000}#player video{width:100%;height:85vh;object-fit:contain;cursor:auto}#player button{position:absolute;right:20px;top:15px;font-size:28px;background:#222;color:white;border:1px solid #aaa;border-radius:50%;width:44px;height:44px;cursor:pointer}#playerTitle{position:absolute;bottom:12px;left:4vw}
 @media(max-width:760px){.about .txt{max-width:100%;font-size:3.6vw}.about .txt::before{display:none}.gal,.gal:has(>.card:nth-child(2):last-child){grid-template-columns:1fr}.gal>.card:only-child{max-width:100%}}
+/* Personal details: preserve the existing photo positions. */
+.resumeLink{position:relative;z-index:3;display:inline-block;margin-top:1vw;font-size:1.05vw;border-bottom:1px solid currentColor;padding-bottom:.2em}
+.panel .mail{display:flex;flex-direction:column;align-items:flex-start;gap:.5em;background:rgba(0,0,0,.65);padding:1em}
+.panel .mail a:hover,.resumeLink:hover{text-decoration:underline}
+.panel nav{background:rgba(0,0,0,.65);padding:.8em 0}
+@media(max-width:760px){.resumeLink{font-size:3vw}.about .txt{max-width:100%}.about .nav{top:132vw!important}.about .meta{display:none}}
 </style>
 </head>
 <body>
@@ -157,6 +163,7 @@ h2.t{margin:0;font-weight:500;font-size:3.6vw;line-height:1;letter-spacing:-.02e
 <section class="sec about" id="about">
   <h2 class="t">About me</h2>
   <p class="txt" id="aboutText"></p>
+  <a class="resumeLink" href="photos/portf/resume.pdf" download>Download resume ↗</a>
   <div class="photo a" id="photoA"></div>
   <div class="photo b" id="photoB"></div>
   <span class="meta" id="est" style="right:4.3vw;top:21.6vw"></span>
@@ -220,14 +227,17 @@ h2.t{margin:0;font-weight:500;font-size:3.6vw;line-height:1;letter-spacing:-.02e
 <script>
 /* EDIT HERE: paths are relative to index.html. Add personal photos and contact details when available. */
 const CONFIG = {
-  "name": "PRASOON AGARWAL",
-  "about": "I create 3D visuals, motion graphics, video edits and digital interfaces.",
+  "name": "PRASOON AGRAWAL",
+  "about": "I’m a 3D / 2D visual designer, co-founder of Afterink Studios and former visual design intern at SureShot Labs. I work across animation, brand visuals and interaction design.",
   "est": "",
-  "photoA": "",
+  "photoA": "photos/portf/prasoon_photo.jpeg",
   "photoB": "",
-  "portrait": "",
-  "email": "",
-  "social": "",
+  "portrait": "photos/portf/prasoon_photo.jpeg",
+  "email": "prasoon00700@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/prasoon-agrawal-01aaa42b7/",
+  "instagram": "https://www.instagram.com/rendersbyprasoon/",
+  "resume": "photos/portf/resume.pdf",
+  "social": "https://www.behance.net/gallery/247690367/Portfolio-Prasoon-Agrawal",
   "worksTitle": "My works",
   "worksText": "A selection of my work across 3D, motion graphics, video editing and dashboard design.",
   "sectionsTitle": "My sections",
@@ -258,7 +268,7 @@ const CONFIG = {
         {"title": "High Energy Promotional Edit", "src": "photos/Video Editing/Hype_vid.mp4"},
         {"title": "Rendered Visual Study", "src": "photos/3D/Final video.mp4"},
         {"title": "Dynamic Motion Study", "src": "photos/motion/main_7.mp4"},
-        {"title": "Creative Editing Showcase", "src": "photos/Video Editing/Ijpz_ISF2y5x1fyV.mp4"},
+        {"title": "Creative Editing Showcase", "src": "photos/Video Editing/Ijpz_lSF2y5x1fyV.mp4"},
         {"title": "Looping 3D Animation", "src": "photos/3D/giphy.mp4"},
         {"title": "Square Format Motion Design", "src": "photos/motion/main_10_1to1.mp4"},
         {"title": "Edited Visual Narrative", "src": "photos/Video Editing/main_2.3.mp4"},
@@ -309,7 +319,7 @@ const CONFIG = {
         {"title": "Creative Video Production", "src": "photos/Video Editing/Copy of Final_video.mp4"},
         {"title": "Rhythm and Visual Sequencing", "src": "photos/Video Editing/Copy of main_9.mp4"},
         {"title": "High Energy Promotional Edit", "src": "photos/Video Editing/Hype_vid.mp4"},
-        {"title": "Creative Editing Showcase", "src": "photos/Video Editing/Ijpz_ISF2y5x1fyV.mp4"},
+        {"title": "Creative Editing Showcase", "src": "photos/Video Editing/Ijpz_lSF2y5x1fyV.mp4"},
         {"title": "Edited Visual Narrative", "src": "photos/Video Editing/main_2.3.mp4"},
         {"title": "Short Form Visual Experience", "src": "photos/Video Editing/PFsXWXX2z4FGRxot.mp4"}
       ]
@@ -391,7 +401,8 @@ $('#est').textContent = CONFIG.est;
 $('#wTitle').textContent = CONFIG.worksTitle; $('#worksText').textContent = CONFIG.worksText;
 $('#svTitle').textContent = CONFIG.sectionsTitle; $('#svText').textContent = CONFIG.sectionsText;
 $('#rTitle').textContent = CONFIG.reelTitle; $('#reelText').textContent = CONFIG.reelText;
-$('#mail').textContent = [CONFIG.email, CONFIG.social].filter(Boolean).join(' / ');
+const contactLinks=[[CONFIG.email,CONFIG.email?'mailto:'+CONFIG.email:''],['Behance',CONFIG.social],['LinkedIn',CONFIG.linkedin],['Instagram',CONFIG.instagram],['View resume',CONFIG.resume]];
+contactLinks.forEach(([label,url])=>{if(!url)return;const a=document.createElement('a');a.textContent=label;a.href=url;if(!url.startsWith('mailto:')){a.target='_blank';a.rel='noopener noreferrer';}$('#mail').appendChild(a);});
 const photos=[CONFIG.photoA,CONFIG.photoB,...CONFIG.photos].filter(Boolean);let ai=0;const an=$('#aPrev').parentElement;
 function renderAbout(){fill($('#photoA'),photos[ai]||'','');fill($('#photoB'),photos[(ai+1)%photos.length]||'','');dots(an.querySelector('.dots'),photos.length,ai);}
 if(photos.length<2)an.style.display='none';$('#aPrev').onclick=()=>{ai=step(ai-1,photos.length);renderAbout();};$('#aNext').onclick=()=>{ai=step(ai+1,photos.length);renderAbout();};renderAbout();
