@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prasoon Agarwal – Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,900&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#c0c0c0;--ink:#080808;--red:#ad0002;--line:#a9a9a9;--u:1vw}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Instrument Sans','Helvetica Neue',Arial,sans-serif;font-weight:500;text-transform:uppercase;overflow-x:hidden;letter-spacing:-.005em}
+@media(pointer:fine){body,a,button{cursor:none}}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.big{font-family:'Archivo','Arial Black',sans-serif;font-weight:900;font-stretch:88%;line-height:.8;letter-spacing:-.035em;white-space:nowrap;margin:0}
+.ph{width:100%;height:100%;background:linear-gradient(135deg,#2a2a2a,#0b0b0b);color:#7a7a7a;display:flex;align-items:center;justify-content:center;font-size:.8rem;letter-spacing:.08em;text-align:center;padding:1rem}
+.media{width:100%;height:100%;object-fit:cover;display:block}
+.cur{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:99}
+@media(pointer:coarse){.cur{display:none}}
+
+/* page frame: inset panels with thin edges, like the reference */
+.wrap{padding:0 1.4vw}
+.sec{border-left:2px solid var(--line);border-right:2px solid var(--line);border-top:2px solid var(--line);padding:0 4.5vw;position:relative}
+
+h2.t{margin:0;font-weight:500;font-size:3.6vw;line-height:1;letter-spacing:-.02em}
+.txt{font-size:1.7vw;line-height:1.3;margin:0}
+
+/* hero */
+.hero{position:relative;height:17vw;padding:0 1vw}
+.hero .clip{height:100%;overflow:hidden;position:relative;z-index:2}
+.hero .big{display:inline-block}
+.dot{position:absolute;z-index:1;width:26vw;height:26vw;border-radius:50%;background:var(--red)}
+.hero .dot{left:61.4%;top:2.2vw;margin-left:-13vw}
+
+/* about */
+.about{border-top:0;height:74.5vw;padding-top:5vw}
+.about .txt{margin-top:1.1vw;max-width:34vw;font-size:1.65vw;line-height:1.4}
+.photo{position:absolute;width:40.1vw;height:41.8vw;border:.25vw solid #e6e6e6;background:#111;overflow:hidden;box-shadow:0 1.6vw 2.6vw -.8vw rgba(0,0,0,.4)}
+.photo.b{left:37.8vw;top:21.3vw;z-index:2}
+.photo.a{left:21.6vw;top:15.5vw;transform:rotate(-14.5deg);z-index:1}
+.meta{position:absolute;font-size:1.9vw;letter-spacing:-.01em}
+.nav{display:flex;align-items:center;gap:.75vw}
+.circ{width:5.3vw;height:5.3vw;min-width:46px;min-height:46px;border-radius:50%;border:1px solid var(--ink);background:none;color:inherit;display:grid;place-items:center;padding:0;flex:none;transition:background .25s,color .25s}
+.circ svg{width:42%;height:42%;stroke:currentColor;fill:none;stroke-width:1.3}
+.circ.l svg{transform:scaleX(-1)}
+.nav button.circ:hover{background:var(--ink);color:var(--bg)}
+.dots{display:flex;gap:1.15vw;margin:0 1vw}
+.dots i{width:.55vw;height:.55vw;min-width:6px;min-height:6px;border-radius:50%;background:#b0b0b0}
+.dots i.on{background:#7c7c7c}
+
+/* headed blocks */
+.head{display:flex;justify-content:space-between;padding-top:4.8vw}
+.head .r{text-align:right;max-width:52vw}
+.head .r .txt{margin-top:.8vw}
+.head .nav{margin-top:6.2vw}
+.sec .pad{padding-bottom:4.4vw}
+
+/* works mosaic */
+.mosaic{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:14.6vw;gap:.75vw;margin-top:4vw}
+.tile{position:relative;overflow:hidden;background:#111;border:.2vw solid #e2e2e2;margin:0}
+.tile:nth-child(1){grid-area:1/1/3/5}.tile:nth-child(2){grid-area:1/5/4/7}
+.tile:nth-child(3){grid-area:3/1/4/3}.tile:nth-child(4){grid-area:3/3/4/5}
+.tile:nth-child(5){grid-area:4/1/5/3}.tile:nth-child(6){grid-area:4/3/5/5}.tile:nth-child(7){grid-area:4/5/5/7}
+.tile:nth-child(8){grid-area:5/1/8/3}.tile:nth-child(9){grid-area:5/3/6/5}.tile:nth-child(10){grid-area:5/5/6/7}
+.tile:nth-child(11){grid-area:6/3/8/7}
+.tile:nth-child(9){background:var(--red)}
+.tile:nth-child(9) .media,.tile:nth-child(9) .ph{width:58%;height:84%;margin:8% auto 0;transform:rotate(9deg);border:.2vw solid #e6e6e6;box-shadow:0 1vw 2vw rgba(0,0,0,.45)}
+.tile figcaption{position:absolute;left:.9vw;bottom:.7vw;color:#fff;font-size:.8vw;mix-blend-mode:difference;pointer-events:none}
+
+/* services */
+.sv{display:grid;grid-template-columns:38.2vw 1fr}
+.sv .left{padding-top:3.6vw}
+.sv .left .txt{margin-top:1.1vw;max-width:33vw;font-size:1.65vw;line-height:1.35}
+.row{position:relative;display:flex;align-items:center;justify-content:space-between;height:13.7vw;padding:0 2.3vw 0 2vw;border-bottom:1px solid #a4a4a4;overflow:hidden}
+.row:last-child{border-bottom:0}
+.row .circ{position:relative;z-index:2}
+.row span{position:relative;z-index:2;font-size:3.6vw;letter-spacing:-.02em;transition:color .3s}
+.row .pv{position:absolute;inset:0;opacity:0;transition:opacity .35s;background:#000}
+.row .pv .media,.row .pv .ph{opacity:.7}
+.row .pv .ph{background:#000}
+.row:hover .pv{opacity:1}
+.row:hover{border-color:transparent}
+.row:hover span{color:#d2d2d2}
+.row:hover .circ{background:var(--red);border-color:var(--red);color:#e8e8e8}
+.sv .rows{padding-bottom:1.1vw}
+
+/* galleries */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:.75vw;margin-top:4vw}
+.card{position:relative;aspect-ratio:16/9;background:#111;border:.2vw solid #e2e2e2;overflow:hidden;margin:0}
+.card figcaption{position:absolute;left:.9vw;bottom:.7vw;color:#fff;font-size:.9vw;mix-blend-mode:difference;pointer-events:none}
+
+/* showreel */
+.reel{margin-top:4vw;position:relative;aspect-ratio:16/9;background:#111;border:.2vw solid #e2e2e2;overflow:hidden}
+.reel .sig{position:absolute;right:2.4vw;bottom:2vw;color:#fff;text-align:right;font-size:.8vw;line-height:1.5}
+.reel .sig b{display:block;font:400 3.4vw 'Brush Script MT','Segoe Script',cursive;text-transform:none;line-height:1.1}
+
+/* contact */
+.contact{position:relative;margin-top:0;padding:0 1.4vw}
+.contact .dot{left:78%;top:-1vw;margin-left:-13vw}
+.contact .cap{position:relative;padding:11vw 0 0;overflow:hidden}
+.contact .cap .big{position:relative;z-index:2;display:block;margin-bottom:-.1em}
+.contact .cap::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9vw;z-index:3;background:linear-gradient(transparent,rgba(0,0,0,.65));pointer-events:none}
+.panel{position:relative;z-index:4;background:#080808;height:max(100vh,56vw);overflow:hidden}
+.panel .pt{position:absolute;inset:0}
+.panel .pt .media{object-position:50% 20%}
+.panel .pt .ph{background:radial-gradient(ellipse at 50% 38%,#262626,#080808 62%)}
+.panel nav{position:absolute;left:0;right:0;bottom:1.4vw;display:flex;justify-content:space-around;color:#d0d0d0;font-size:1.1vw;z-index:2}
+.panel .mail{position:absolute;left:3vw;top:2.5vw;color:#cfcfcf;font-size:1vw;line-height:1.6;z-index:2}
+
+@media(max-width:760px){
+ :root{--u:2vw}
+ h2.t{font-size:8vw}.txt,.about .txt,.sv .left .txt{font-size:3.6vw;max-width:none}
+ .hero{height:34vw}.dot{width:44vw;height:44vw;margin-left:-22vw}
+ .about{height:auto;min-height:150vw}.photo{width:62vw;height:64vw}.photo.b{left:30vw;top:62vw}.photo.a{left:8vw;top:52vw}
+ .meta{font-size:4vw}.head{flex-direction:column}.head .r{max-width:none;text-align:left}.head .nav{margin-top:5vw}
+ .circ{width:12vw;height:12vw}.mosaic{grid-auto-rows:30vw}
+ .sv{grid-template-columns:1fr}.row{height:26vw}.row span{font-size:6.4vw}
+ .gal{grid-template-columns:1fr}.tile figcaption,.card figcaption{font-size:2.6vw}
+ .reel .sig{font-size:2vw}.reel .sig b{font-size:8vw}
+ .panel nav{font-size:2.6vw}.panel .mail{font-size:2.6vw}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* interaction refinements */
+.cur{opacity:0;will-change:transform;transition:opacity .18s ease}
+.circ{transition:background .3s ease,color .3s ease,border-color .3s ease,transform .25s cubic-bezier(.2,.7,.2,1)}
+.circ:hover{transform:scale(1.045)}
+.circ:active{transform:scale(.94)}
+.row .pv{transition:opacity .45s ease}
+.card .media{transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.card:hover .media{transform:scale(1.025)}}
+@media(prefers-reduced-motion:reduce){.circ:hover,.circ:active,.card:hover .media{transform:none}}
+
+/* Final layout and player */
+.about .txt{max-width:34vw;font-size:1.45vw;line-height:1.4;position:relative;z-index:3}
+.about .txt::before{content:"";float:right;width:22vw;height:20vw;shape-outside:polygon(100% 25%,100% 100%,0% 100%,0% 65%);shape-margin:1vw}
+.gal:has(>.card:only-child){grid-template-columns:1fr}.gal>.card:only-child{width:100%;max-width:65vw;justify-self:center}
+.gal:has(>.card:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}
+#player{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:4vw;border:0;background:#080808;color:white;cursor:auto}
+#player[open]{display:grid;place-items:center}#player::backdrop{background:#000}#player video{width:100%;height:85vh;object-fit:contain;cursor:auto}#player button{position:absolute;right:20px;top:15px;font-size:28px;background:#222;color:white;border:1px solid #aaa;border-radius:50%;width:44px;height:44px;cursor:pointer}#playerTitle{position:absolute;bottom:12px;left:4vw}
+@media(max-width:760px){.about .txt{max-width:100%;font-size:3.6vw}.about .txt::before{display:none}.gal,.gal:has(>.card:nth-child(2):last-child){grid-template-columns:1fr}.gal>.card:only-child{max-width:100%}}
+</style>
+</head>
+<body>
+<div class="cur"></div>
+<dialog id="player" aria-label="Project video"><button id="closePlayer" aria-label="Close video">×</button><video controls playsinline></video><span id="playerTitle"></span></dialog>
+<div class="wrap">
+
+<header class="hero" id="top">
+  <div class="dot"></div>
+  <div class="clip"><h1 class="big" id="heroName"></h1></div>
+</header>
+
+<section class="sec about" id="about">
+  <h2 class="t">About me</h2>
+  <p class="txt" id="aboutText"></p>
+  <div class="photo a" id="photoA"></div>
+  <div class="photo b" id="photoB"></div>
+  <span class="meta" id="est" style="right:4.3vw;top:21.6vw"></span>
+  <span class="meta" style="left:4.5vw;top:56.6vw">Until . now</span>
+  <div class="nav" style="position:absolute;left:4.5vw;top:63.5vw;z-index:3">
+    <button class="circ l" id="aPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button>
+    <div class="dots"><i></i><i></i><i></i><i></i></div>
+    <button class="circ" id="aNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button>
+  </div>
+</section>
+
+<section class="sec" id="works">
+  <div class="pad">
+  <div class="head">
+    <div><h2 class="t" id="wYear"></h2>
+      <div class="nav"><button class="circ l" id="wPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button><div class="dots" id="wDots"></div><button class="circ" id="wNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button></div>
+    </div>
+    <div class="r"><h2 class="t" id="wTitle"></h2><p class="txt" id="worksText"></p></div>
+  </div>
+  <div class="mosaic" id="mosaic"></div>
+  </div>
+</section>
+
+<section class="sec" id="sections">
+  <div class="sv">
+    <div class="left"><h2 class="t" id="svTitle"></h2><p class="txt" id="svText"></p></div>
+    <div class="rows" id="rows"></div>
+  </div>
+</section>
+
+<div id="galleries"></div>
+
+<section class="sec" id="reel">
+  <div class="pad">
+  <div class="head">
+    <div><h2 class="t" id="rYear"></h2>
+      <div class="nav"><button class="circ l" id="rPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button><div class="dots" id="rDots"></div><button class="circ" id="rNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button></div>
+    </div>
+    <div class="r"><h2 class="t" id="rTitle"></h2><p class="txt" id="reelText"></p></div>
+  </div>
+  <div class="reel"><div id="reelMedia" style="width:100%;height:100%"></div>
+    <div class="sig"><b id="sigName"></b><span id="sigCap"></span></div></div>
+  </div>
+</section>
+
+</div>
+
+<footer class="contact" id="contact">
+  <div class="dot"></div>
+  <div class="cap"><h2 class="big" id="contactH">CONTACT</h2></div>
+  <div class="panel">
+    <div class="pt" id="portrait"></div>
+    <div class="mail" id="mail"></div>
+    <nav><a href="#about">About me</a><a href="#works">My works</a><a href="#sections">My sections</a><a href="#contact">Contact me</a></nav>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+/* EDIT HERE: paths are relative to index.html. Add personal photos and contact details when available. */
+const CONFIG = {
+  "name": "PRASOON AGARWAL",
+  "about": "I create 3D visuals, motion graphics, video edits and digital interfaces.",
+  "est": "",
+  "photoA": "",
+  "photoB": "",
+  "portrait": "",
+  "email": "",
+  "social": "",
+  "worksTitle": "My works",
+  "worksText": "A selection of my work across 3D, motion graphics, video editing and dashboard design.",
+  "sectionsTitle": "My sections",
+  "sectionsText": "Pick a category to see the projects.",
+  "reelTitle": "Showreel",
+  "reelText": "A short look at everything I make.",
+  "works": [
+    {
+      "year": "01 / 02",
+      "items": [
+        {"title": "3D Visual Exploration", "src": "photos/3D/1000086526_v1 (1080p).mp4"},
+        {"title": "Motion Design Exploration", "src": "photos/motion/ByyizrZ0kXQG0Oiq.mp4"},
+        {"title": "Visual Storytelling", "src": "photos/Video Editing/Copy of draft 1_main.mp4"},
+        {"title": "Digital Dashboard Interface", "src": "photos/dashboard/dashboard layout.png"},
+        {"title": "Automotive HUD Interface", "src": "photos/3D/Car HUD design.png"},
+        {"title": "Animated Reward Experience", "src": "photos/motion/Copy of reward_2.mp4"},
+        {"title": "Creative Video Production", "src": "photos/Video Editing/Copy of Final_video.mp4"},
+        {"title": "3D Motion Compilation", "src": "photos/3D/compilation with song.mp4"},
+        {"title": "Motion Graphics Showcase", "src": "photos/motion/Final.mp4"},
+        {"title": "Rhythm and Visual Sequencing", "src": "photos/Video Editing/Copy of main_9.mp4"},
+        {"title": "Selected 3D Visuals", "src": "photos/3D/compiled.mp4"}
+      ]
+    },
+    {
+      "year": "02 / 02",
+      "items": [
+        {"title": "Visual Rhythm and Movement", "src": "photos/motion/main_1.mp4"},
+        {"title": "High Energy Promotional Edit", "src": "photos/Video Editing/Hype_vid.mp4"},
+        {"title": "Rendered Visual Study", "src": "photos/3D/Final video.mp4"},
+        {"title": "Dynamic Motion Study", "src": "photos/motion/main_7.mp4"},
+        {"title": "Creative Editing Showcase", "src": "photos/Video Editing/Ijpz_ISF2y5x1fyV.mp4"},
+        {"title": "Looping 3D Animation", "src": "photos/3D/giphy.mp4"},
+        {"title": "Square Format Motion Design", "src": "photos/motion/main_10_1to1.mp4"},
+        {"title": "Edited Visual Narrative", "src": "photos/Video Editing/main_2.3.mp4"},
+        {"title": "3D Creative Reel", "src": "photos/3D/reel 1 final 3.mp4"},
+        {"title": "Animated Pack Reveal", "src": "photos/motion/pack opening-2.mp4"},
+        {"title": "Short Form Visual Experience", "src": "photos/Video Editing/PFsXWXX2z4FGRxot.mp4"}
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "title": "3D",
+      "id": "s3d",
+      "preview": "photos/3D/1000086526_v1 (1080p).mp4",
+      "desc": "Models, scenes and renders.",
+      "videos": [
+        {"title": "3D Visual Exploration", "src": "photos/3D/1000086526_v1 (1080p).mp4"},
+        {"title": "Automotive HUD Interface", "src": "photos/3D/Car HUD design.png"},
+        {"title": "3D Motion Compilation", "src": "photos/3D/compilation with song.mp4"},
+        {"title": "Selected 3D Visuals", "src": "photos/3D/compiled.mp4"},
+        {"title": "Rendered Visual Study", "src": "photos/3D/Final video.mp4"},
+        {"title": "Looping 3D Animation", "src": "photos/3D/giphy.mp4"},
+        {"title": "3D Creative Reel", "src": "photos/3D/reel 1 final 3.mp4"}
+      ]
+    },
+    {
+      "title": "Motion graphics",
+      "id": "smotion",
+      "preview": "photos/motion/ByyizrZ0kXQG0Oiq.mp4",
+      "desc": "Titles, animation and visual effects.",
+      "videos": [
+        {"title": "Motion Design Exploration", "src": "photos/motion/ByyizrZ0kXQG0Oiq.mp4"},
+        {"title": "Animated Reward Experience", "src": "photos/motion/Copy of reward_2.mp4"},
+        {"title": "Motion Graphics Showcase", "src": "photos/motion/Final.mp4"},
+        {"title": "Visual Rhythm and Movement", "src": "photos/motion/main_1.mp4"},
+        {"title": "Dynamic Motion Study", "src": "photos/motion/main_7.mp4"},
+        {"title": "Square Format Motion Design", "src": "photos/motion/main_10_1to1.mp4"},
+        {"title": "Animated Pack Reveal", "src": "photos/motion/pack opening-2.mp4"}
+      ]
+    },
+    {
+      "title": "Video editing",
+      "id": "sedit",
+      "preview": "photos/Video Editing/Copy of draft 1_main.mp4",
+      "desc": "Edits, reels and films.",
+      "videos": [
+        {"title": "Visual Storytelling", "src": "photos/Video Editing/Copy of draft 1_main.mp4"},
+        {"title": "Creative Video Production", "src": "photos/Video Editing/Copy of Final_video.mp4"},
+        {"title": "Rhythm and Visual Sequencing", "src": "photos/Video Editing/Copy of main_9.mp4"},
+        {"title": "High Energy Promotional Edit", "src": "photos/Video Editing/Hype_vid.mp4"},
+        {"title": "Creative Editing Showcase", "src": "photos/Video Editing/Ijpz_ISF2y5x1fyV.mp4"},
+        {"title": "Edited Visual Narrative", "src": "photos/Video Editing/main_2.3.mp4"},
+        {"title": "Short Form Visual Experience", "src": "photos/Video Editing/PFsXWXX2z4FGRxot.mp4"}
+      ]
+    },
+    {
+      "title": "Dashboard",
+      "id": "sdashboard",
+      "preview": "photos/dashboard/dashboard layout.png",
+      "desc": "Dashboard layout and interface design.",
+      "videos": [
+        {"title": "Digital Dashboard Interface", "src": "photos/dashboard/dashboard layout.png"}
+      ]
+    }
+  ],
+  "reel": [
+    {
+      "year": "01 / 03",
+      "src": "photos/3D/compilation with song.mp4",
+      "caption": "3D Motion Compilation"
+    },
+    {
+      "year": "02 / 03",
+      "src": "photos/motion/Final.mp4",
+      "caption": "Motion Graphics Showcase"
+    },
+    {
+      "year": "03 / 03",
+      "src": "photos/Video Editing/Copy of Final_video.mp4",
+      "caption": "Creative Video Production"
+    }
+  ],
+  "photos": []
+};
+/* ================= end of editable area ================= */
+
+const $ = s => document.querySelector(s);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const player=$('#player'), expanded=player.querySelector('video');
+const safePlay=v=>{if(v)v.play().catch(e=>{if(e.name!=='AbortError')console.debug(e.message);});};
+// Load only nearby previews; keep a maximum of three active video streams.
+const asset=(src,folder,ext)=>src.replace(/^photos\//,folder+'/').replace(/\.[^.]+$/,ext);
+const near=(v,margin=0)=>{const r=v.getBoundingClientRect();return r.width&&r.height&&r.bottom>-margin&&r.top<innerHeight+margin&&r.right>0&&r.left<innerWidth;};
+function loadPreview(v){if(!v.getAttribute('src')){v.src=asset(v.dataset.source,'previews','.mp4');v.preload='auto';}}
+function release(v){v.pause();if(v.hasAttribute('src')){v.removeAttribute('src');v.load();}}
+function resumeVideos(){
+  const videos=[...document.querySelectorAll('video.media')].filter(v=>!v.closest('.pv'));
+  const candidates=videos.filter(v=>near(v,250)).sort((a,b)=>Number(!!near(b))-Number(!!near(a)));
+  const active=new Set(document.hidden||player.open?[]:candidates.slice(0,3));
+  videos.forEach(v=>{if(!active.has(v))release(v);});
+  active.forEach(v=>{loadPreview(v);if(near(v)&&!calm)safePlay(v);else v.pause();});
+}
+let pending=false;function checkPlayback(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;resumeVideos();});}}
+const observer=new IntersectionObserver(checkPlayback,{rootMargin:'250px 0px',threshold:[0,.1]});
+addEventListener('scroll',checkPlayback,{passive:true});addEventListener('resize',checkPlayback);addEventListener('load',checkPlayback);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)document.querySelectorAll('video').forEach(v=>v.pause());else checkPlayback();});
+function clearMedia(el){el.querySelectorAll('video.media').forEach(v=>{observer.unobserve(v);release(v);});el.replaceChildren();}
+function cachedMedia(owner,src,label){return media(src,label);}
+function attachPlayer(el,title){const v=el.querySelector('video');if(!v)return;el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label','Play '+title);el.onclick=()=>{if(player.open)return;expanded.src=v.dataset.source;expanded.muted=false;$('#playerTitle').textContent=title;player.showModal();document.querySelectorAll('video.media').forEach(release);if(lenis)lenis.stop();safePlay(expanded);};el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();}};}
+$('#closePlayer').onclick=()=>player.close();player.onclick=e=>{if(e.target===player)player.close();};player.addEventListener('close',()=>{expanded.pause();expanded.removeAttribute('src');expanded.load();if(lenis)lenis.start();checkPlayback();});
+function enterMedia(elements){if(!calm && window.gsap) gsap.fromTo(elements,{opacity:1,y:5},{opacity:1,y:0,duration:.42,stagger:.035,ease:'power2.out',overwrite:true});}
+const ARROW = '<svg viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg>';
+const isVid = s => /\.(mp4|webm|mov)$/i.test(s);
+function media(src,label){
+  if(!src){const d=document.createElement('div');d.className='ph';d.textContent=label||'';return d;}
+  const v=isVid(src),el=document.createElement(v?'video':'img');el.className='media';
+  if(v){Object.assign(el,{muted:true,defaultMuted:true,loop:true,playsInline:true,preload:'none',poster:asset(src,'thumbnails','.webp')});el.dataset.source=src;el.setAttribute('aria-label',label||'Project video');observer.observe(el);el.addEventListener('error',()=>console.warn('Preview unavailable:',src));}
+  else{el.alt=label||'';el.loading='lazy';el.src=src;}
+  return el;
+}
+function fill(el, src, label){ clearMedia(el); el.appendChild(cachedMedia(el,src,label)); checkPlayback(); }
+const step=(n,len)=>(n+len)%len;
+function dots(el,n,a){ el.innerHTML=''; for(let k=0;k<Math.min(4,n);k++){ const i=document.createElement('i'); if(k===a%4)i.className='on'; el.appendChild(i);} }
+
+/* text */
+document.title = CONFIG.name + " – Portfolio";
+$('#heroName').textContent = CONFIG.name;
+$('#aboutText').textContent = CONFIG.about;
+$('#est').textContent = CONFIG.est;
+$('#wTitle').textContent = CONFIG.worksTitle; $('#worksText').textContent = CONFIG.worksText;
+$('#svTitle').textContent = CONFIG.sectionsTitle; $('#svText').textContent = CONFIG.sectionsText;
+$('#rTitle').textContent = CONFIG.reelTitle; $('#reelText').textContent = CONFIG.reelText;
+$('#mail').textContent = [CONFIG.email, CONFIG.social].filter(Boolean).join(' / ');
+const photos=[CONFIG.photoA,CONFIG.photoB,...CONFIG.photos].filter(Boolean);let ai=0;const an=$('#aPrev').parentElement;
+function renderAbout(){fill($('#photoA'),photos[ai]||'','');fill($('#photoB'),photos[(ai+1)%photos.length]||'','');dots(an.querySelector('.dots'),photos.length,ai);}
+if(photos.length<2)an.style.display='none';$('#aPrev').onclick=()=>{ai=step(ai-1,photos.length);renderAbout();};$('#aNext').onclick=()=>{ai=step(ai+1,photos.length);renderAbout();};renderAbout();
+fill($('#portrait'), CONFIG.portrait, '');
+
+/* works slider */
+let wi = 0;
+function renderWorks(){
+  const p = CONFIG.works[wi]; $('#wYear').textContent = p.year; dots($('#wDots'),CONFIG.works.length,wi);
+  const m = $('#mosaic'); clearMedia(m);
+  p.items.forEach(it=>{ const f=document.createElement('figure'); f.className='tile';
+    f.appendChild(cachedMedia(m,it.src,it.title)); const c=document.createElement('figcaption'); c.textContent=it.title; f.appendChild(c); attachPlayer(f,it.title); m.appendChild(f); });
+  enterMedia(m.querySelectorAll('.tile'));checkPlayback();
+}
+$('#wPrev').onclick=()=>{wi=step(wi-1,CONFIG.works.length);renderWorks()};
+$('#wNext').onclick=()=>{wi=step(wi+1,CONFIG.works.length);renderWorks()};
+renderWorks();
+
+/* sections: hover rows + galleries */
+const rows=$('#rows'), gals=$('#galleries');
+CONFIG.sections.forEach(s=>{
+  const a=document.createElement('a'); a.className='row'; a.href='#'+s.id;
+  a.innerHTML='<div class="pv"></div><button class="circ" tabindex="-1">'+ARROW+'</button><span>'+s.title+'</span>';
+  a.querySelector('.pv').appendChild(media(s.preview,''));
+  const preview=a.querySelector('video'); if(preview){a.addEventListener('pointerenter',()=>{if(!player.open&&!document.hidden&&!calm){loadPreview(preview);safePlay(preview);}});a.addEventListener('pointerleave',()=>release(preview));}
+  rows.appendChild(a);
+  const g=document.createElement('section'); g.className='sec'; g.id=s.id;
+  g.innerHTML='<div class="pad"><div class="head"><h2 class="t">'+s.title+'</h2><div class="r"><p class="txt">'+s.desc+'</p></div></div><div class="gal"></div></div>';
+  let gi=0;
+  const pages=Math.ceil(s.videos.length/3);
+  const gallery=g.querySelector('.gal');
+  let nav;
+  if(pages>1){
+    nav=document.createElement('div'); nav.className='nav';
+    nav.innerHTML='<button class="circ l" aria-label="Previous projects">'+ARROW+'</button><div class="dots"></div><button class="circ" aria-label="Next projects">'+ARROW+'</button>';
+    g.querySelector('.r').appendChild(nav);
+    const buttons=nav.querySelectorAll('button');
+    buttons[0].onclick=()=>{gi=step(gi-1,pages);renderGallery()};
+    buttons[1].onclick=()=>{gi=step(gi+1,pages);renderGallery()};
+  }
+  function renderGallery(){
+  clearMedia(gallery);
+  if(nav) dots(nav.querySelector('.dots'),pages,gi);
+  s.videos.slice(gi*3,gi*3+3).forEach(v=>{ const f=document.createElement('figure'); f.className='card';
+    f.appendChild(cachedMedia(gallery,v.src,v.title)); const c=document.createElement('figcaption'); c.textContent=v.title; f.appendChild(c);
+    attachPlayer(f,v.title);
+    gallery.appendChild(f); });
+    enterMedia(gallery.querySelectorAll('.card'));checkPlayback();
+    if(typeof ScrollTrigger!=='undefined') requestAnimationFrame(()=>ScrollTrigger.refresh());
+  }
+  renderGallery();
+  gals.appendChild(g);
+});
+
+/* showreel */
+let ri=0;
+function renderReel(){ const r=CONFIG.reel[ri]; $('#rYear').textContent=r.year; dots($('#rDots'),CONFIG.reel.length,ri); fill($('#reelMedia'),r.src,'Showreel'); $('#sigName').textContent=CONFIG.name; $('#sigCap').textContent=r.caption; attachPlayer($('#reelMedia'),r.caption); enterMedia($('#reelMedia').children); }
+$('#rPrev').onclick=()=>{ri=step(ri-1,CONFIG.reel.length);renderReel()};
+$('#rNext').onclick=()=>{ri=step(ri+1,CONFIG.reel.length);renderReel()};
+renderReel();
+
+/* big headings fill the width */
+function fit(el, box){ const cs=getComputedStyle(box); const w=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  el.style.fontSize='100px'; el.style.fontSize=(100*w/el.scrollWidth)+'px'; return parseFloat(el.style.fontSize); }
+function fitAll(){
+  const fs=fit($('#heroName'), $('.hero')); $('#heroName').style.marginTop=(-fs*.1)+'px';
+  fit($('#contactH'), $('.contact'));
+}
+document.fonts.ready.then(fitAll); addEventListener('resize',fitAll); fitAll();
+
+/* smooth scroll + a little motion */
+if(window.gsap&&window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
+let lenis=null;
+if(!calm&&window.gsap&&window.ScrollTrigger&&window.Lenis){
+  lenis=new Lenis({lerp:.075, smoothWheel:true}); lenis.on('scroll',ScrollTrigger.update);
+  gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
+  gsap.from('.hero .dot',{scale:.3,duration:1.1,ease:'power3.out'});
+  gsap.to('.hero .dot',{y:'6vw',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.fromTo('#photoA',{rotate:-6},{rotate:-14.5,scrollTrigger:{trigger:'.about',start:'top 70%',end:'center center',scrub:true}});
+  gsap.fromTo('.contact .dot',{y:'5vw'},{y:'-1vw',scrollTrigger:{trigger:'.contact',start:'top bottom',end:'top 25%',scrub:true}});
+}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const t=document.querySelector(a.getAttribute('href')); if(!t) return; e.preventDefault();
+  lenis ? lenis.scrollTo(t,{offset:0}) : t.scrollIntoView({behavior:calm?'auto':'smooth'}); }));
+
+/* small dot cursor */
+if(window.gsap&&matchMedia('(pointer:fine)').matches){
+  const cur=$('.cur'), qx=gsap.quickTo(cur,'x',{duration:.16,ease:'power3.out'}), qy=gsap.quickTo(cur,'y',{duration:.16,ease:'power3.out'});
+  let active=false;
+  addEventListener('pointermove',e=>{if(e.pointerType==='touch')return; if(!active || calm){gsap.set(cur,{x:e.clientX,y:e.clientY});active=true;cur.style.opacity='1';}else{qx(e.clientX);qy(e.clientY);}}, {passive:true});
+  document.documentElement.addEventListener('pointerleave',()=>{cur.style.opacity='0';active=false;});
+  addEventListener('blur',()=>{cur.style.opacity='0';active=false;});
+}
+</script>
+</body>
+</html>
