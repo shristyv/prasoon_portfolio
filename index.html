@@ -96,23 +96,52 @@ h2.t{margin:0;font-weight:500;font-size:3.6vw;line-height:1;letter-spacing:-.02e
 .card{position:relative;aspect-ratio:16/9;background:#111;border:.2vw solid #e2e2e2;overflow:hidden;margin:0}
 .card figcaption{position:absolute;left:.9vw;bottom:.7vw;color:#fff;font-size:.9vw;mix-blend-mode:difference;pointer-events:none}
 
-/* software stack — horizontal editorial carousel */
-.stack-window{position:relative;margin-top:3vw;height:clamp(300px,36vw,520px);overflow:hidden;background:#291366;border:1px solid var(--line);touch-action:pan-y}
-.stack-track{position:relative;width:100%;height:100%;isolation:isolate}
-.stack-item{position:absolute;left:50%;top:50%;width:clamp(210px,26vw,400px);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:#f6f4f2;border:1px solid #ffffff2e;box-shadow:0 12px 30px #0003;transform-origin:center;text-align:left;font-size:clamp(13px,1.25vw,20px);font-weight:500;line-height:1.2;will-change:transform;overflow:hidden}
-.stack-item svg{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);width:32%;height:auto;max-height:43%;display:block}
-.stack-item span{position:absolute;left:6%;right:6%;bottom:7%;padding-top:4%;border-top:1px solid #ffffff40;overflow-wrap:normal}
+/* software stack — a roll of printed tape, unspooled by scroll or drag */
+.stack-window{position:relative;margin-top:3vw;height:clamp(460px,78vh,780px);overflow:hidden;border:1px solid var(--line);perspective:1800px;perspective-origin:50% 30%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stack-circle{position:absolute;left:0;top:0;border-radius:50%;background:var(--red)}
+.stack-world,.stack-roll,.stack-floor{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.stack-world{z-index:2;will-change:transform}
+.stack-floor{transform:rotateX(90deg)}
+.stack-layer{position:absolute;left:-150px;top:-300px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle closest-side,transparent 0 46%,#7f7c75 46.6% 51%,var(--p) 52%)}
+.stack-face{position:absolute;inset:0;border-radius:50%}
+.stack-face::before{content:"";position:absolute;inset:7%;border-radius:50%;background:repeating-conic-gradient(var(--ink) 0 .6deg,transparent .6deg 4.5deg);-webkit-mask:radial-gradient(circle closest-side,transparent 94%,#000 95%);mask:radial-gradient(circle closest-side,transparent 94%,#000 95%)}
+.stack-face i{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px}
+.stack-sh{position:absolute;left:-400px;top:-250px;opacity:.3;filter:blur(18px);transform:translateZ(-1px);pointer-events:none}
+.stack-sl{position:absolute;top:-84px;height:168px;overflow:hidden;background:#ece8e0;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform}
+.st-art{position:absolute;left:0;top:0;width:190px;height:168px}
+.st-art::before,.st-art::after{content:"";position:absolute;left:0;right:0;height:4px;background:repeating-linear-gradient(90deg,#8e8b84 0 1px,transparent 1px 9px)}
+.st-art::before{top:5px}.st-art::after{bottom:5px}
+.st-art>span{position:absolute;left:156px;top:22px;writing-mode:vertical-rl;font:900 13px/1 Archivo,sans-serif;letter-spacing:.08em}
+.st-pt{position:absolute;left:14px;top:20px;width:128px;height:128px;overflow:hidden;color:#ece8e0;background:var(--ink)}
+.st-pt.red{background:var(--red)}.st-pt.grey{background:var(--line);color:var(--ink)}.st-pt.paper{background:#ece8e0;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.st-pt i,.st-pt b{position:absolute;left:8px;font:600 9px/1 'Instrument Sans',sans-serif;letter-spacing:.08em}
+.st-pt i{top:7px;font-style:normal}.st-pt b{bottom:8px;font-size:8.5px}
+.st-pt svg{position:absolute;left:50%;top:47%;width:52px;height:52px;transform:translate(-50%,-50%)}
+.st-pt em{position:absolute;left:50%;top:48%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;background:var(--red)}
+.st-pt p{position:absolute;left:9px;right:6px;top:22px;margin:0;font:900 25px/.88 Archivo,sans-serif;letter-spacing:-.04em}
+.stack-cap{position:absolute;left:2vw;right:2vw;bottom:2vw;pointer-events:none}
+.stack-info{margin-bottom:.8vw;font-size:max(11px,.8vw);letter-spacing:.08em}
+.stack-info b{color:var(--red)}
+.stack-name{overflow:hidden;padding-bottom:.06em;line-height:.88}
+.stack-name span{display:inline-block;animation:stackUp .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes stackUp{from{transform:translateY(108%)}}
+.stack-count{position:absolute;right:2vw;top:2vw;z-index:3;text-align:right;pointer-events:none;font:900 15px/1 Archivo,sans-serif}
+.stack-count i{display:block;width:26px;height:2px;background:var(--ink);margin:0 0 6px auto}
 .stack-controls{display:flex;align-items:center;gap:.65vw;margin:0!important}
 .stack-controls .circ{width:46px;height:46px;min-width:46px;min-height:46px;font-size:15px}
 .stack-controls .circ:hover{background:var(--red);border-color:var(--red);color:#fff}
-@media(max-width:760px){.stack-window{margin-top:5vw;height:clamp(255px,74vw,400px)}.stack-item{width:66%;font-size:clamp(11px,3.2vw,15px)}.stack-controls{margin-top:3vw!important;align-self:flex-start;gap:10px}}
-@media(prefers-reduced-motion:reduce){.stack-toggle{display:none}}
+@media(max-width:760px){.stack-window{margin-top:5vw;height:clamp(440px,120vw,560px)}.stack-controls{margin-top:3vw!important;align-self:flex-start;gap:10px}}
+@media(prefers-reduced-motion:reduce){.stack-toggle{display:none}.stack-name span{animation:none}}
 /* contact */
 .contact{position:relative;margin-top:0;padding:0 1.4vw}
-.contact .dot{left:78%;top:-1vw;margin-left:-13vw}
-.contact .cap{position:relative;padding:11vw 0 0;overflow:hidden}
-.contact .cap .big{position:relative;z-index:2;display:block;margin-bottom:-.1em}
-.contact .cap::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9vw;z-index:3;background:linear-gradient(transparent,rgba(0,0,0,.65));pointer-events:none}
+.contact .dot{  width:11vw;
+  height:11vw;
+  left:auto;
+  right:8vw;
+  top:1vw;
+  margin-left:0;}
+.contact .cap{position:relative;padding:3vw 0 2vw;overflow:visible}
+.contact .cap .big{position:relative;z-index:2;display:inline-block;font-size:clamp(36px,7vw,130px);line-height:1;margin:0}
 .panel{position:relative;z-index:4;background:#080808;height:max(100vh,56vw);overflow:hidden}
 .panel .pt{position:absolute;inset:0}
 .panel .pt .media{object-position:50% 20%}
@@ -159,6 +188,9 @@ h2.t{margin:0;font-weight:500;font-size:3.6vw;line-height:1;letter-spacing:-.02e
 .panel .mail a:hover,.resumeLink:hover{text-decoration:underline}
 .panel nav{background:rgba(0,0,0,.65);padding:.8em 0}
 @media(max-width:760px){.resumeLink{font-size:3vw}.about .txt{max-width:100%}.about .nav{top:132vw!important}.about .meta{display:none}}
+.mosaic:has(>.tile:nth-child(10):last-child)>.tile:nth-child(8){
+  grid-area:5/1/6/3;
+}
 </style>
 </head>
 <body>
@@ -208,13 +240,19 @@ h2.t{margin:0;font-weight:500;font-size:3.6vw;line-height:1;letter-spacing:-.02e
     <div class="head">
       <h2 class="t">Software stack</h2>
       <div class="stack-controls">
-        <button class="circ l" id="stackPrev" type="button" aria-label="Previous software"><svg viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button>
-        <button class="circ stack-toggle" id="stackToggle" type="button" aria-label="Pause software carousel" aria-pressed="false">Ⅱ</button>
-        <button class="circ" id="stackNext" type="button" aria-label="Next software"><svg viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button>
+        <button class="circ stack-toggle" id="stackToggle" type="button" aria-label="Pause tape" aria-pressed="false">Ⅱ</button>
       </div>
     </div>
-    <div class="stack-window" id="stackWindow" role="region" aria-label="Software carousel">
-      <div class="stack-track" id="stackTrack"></div>
+    <div class="stack-window" id="stackWindow" role="img" aria-label="A roll of printed tape unspooling, each square showing one software tool">
+      <div class="stack-circle"></div>
+      <div class="stack-count"><i></i><span>0000</span></div>
+      <div class="stack-world">
+        <div class="stack-roll"></div>
+        <div class="stack-floor">
+          <svg class="stack-sh" width="4400" height="500" viewBox="-400 -250 4400 500" aria-hidden="true"><g transform="translate(10 20)" fill="#080808"><ellipse cx="30" cy="0" rx="190" ry="84"/><path fill="none" stroke="#080808" stroke-width="168"/></g></svg>
+        </div>
+      </div>
+      <div class="stack-cap"><div class="stack-info"></div><h3 class="big stack-name"></h3></div>
     </div>
   </div>
 </section>
@@ -260,7 +298,6 @@ const CONFIG = {
         {"title": "3D Visual Exploration", "src": "photos/3D/1000086526_v1 (1080p).mp4"},
         {"title": "Motion Design Exploration", "src": "photos/motion/ByyizrZ0kXQG0Oiq.mp4"},
         {"title": "Visual Storytelling", "src": "photos/Video Editing/Copy of draft 1_main.mp4"},
-        {"title": "Digital Dashboard Interface", "src": "photos/dashboard/dashboard layout.png"},
         {"title": "Automotive HUD Interface", "src": "photos/3D/Car HUD design.png"},
         {"title": "UI Animation", "src": "photos/motion/Copy of reward_2.mp4"},
         {"title": "Creative Video Production", "src": "photos/Video Editing/Copy of Final_video.mp4"},
@@ -289,7 +326,7 @@ const CONFIG = {
   ],
   "sections": [
     {
-      "title": "3D",
+      "title": "3D Animation",
       "id": "s3d",
       "preview": "photos/3D/1000086526_v1 (1080p).mp4",
       "desc": "Models, scenes and renders.",
@@ -482,85 +519,126 @@ const software = [
   ["Lottie", "#00ddb3", "M17.928 0H6.072A6.076 6.076 0 0 0 0 6.073v11.854A6.076 6.076 0 0 0 6.073 24h11.854A6.076 6.076 0 0 0 24 17.927V6.073A6.076 6.076 0 0 0 17.927 0m1.42 7.013a1.4 1.4 0 0 1-.26.39c-.11.11-.24.2-.39.26c-.14.06-.3.09-.45.09c-2.511 0-3.482 1.53-4.792 4.042l-.8 1.51c-1.231 2.382-2.762 5.323-6.894 5.323c-.31 0-.62-.12-.84-.35a1.188 1.188 0 0 1 .84-2.031c2.511 0 3.482-1.53 4.792-4.042l.8-1.51c1.231-2.382 2.762-5.323 6.894-5.323q.24 0 .45.09c.14.06.27.15.39.26c.11.11.2.24.26.39a1.17 1.17 0 0 1 0 .9"],
   ["Framer", "#f0f0f0", "M4 0h16v8h-8zm0 8h8l8 8H4zm0 8h8v8z"]
 ];
-const stackWindow=$('#stackWindow'), stackTrack=$('#stackTrack');
-// Each card and stage colour are derived from that tool's logo.
-const cardColors=['#54258c','#24113d','#3b0711','#3e1411','#4b210b','#15191f','#09143e','#003127','#12131a'];
-const stageColors=['#291366','#48114f','#790b20','#8a241a','#9a410d','#343b44','#102477','#005d4b','#42434d'];
-const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)), stageRGB=stageColors.map(rgb);
-const stackCards=software.map(([name,color,path],i)=>{
-  const card=document.createElement('div');card.className='stack-item';
-  card.style.background=cardColors[i];card.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${color}" d="${path}"/></svg><span>${name}</span>`;
-  stackTrack.appendChild(card);return card;
-});
-const count=stackCards.length, wrapStack=n=>((n%count)+count)%count;
-const stackDistance=(i,position)=>wrapStack(i-position+count/2)-count/2;
-let stackPosition=0, stackFrame=0, lastStackTime=0, stackPaused=calm, stackVisible=false, stackManual=null, stackWidth=0;
-function drawStack(position){
-  stackCards.forEach((card,i)=>{
-    const d=stackDistance(i,position), depth=Math.abs(d), scale=Math.max(.65,1-.12*depth);
-    card.style.transform=`translate(-50%,-50%) translateX(${d*stackWidth*.96}px) scale(${scale}) rotate(${Math.max(-4,Math.min(4,d*2))}deg)`;
-    card.style.opacity=String(Math.min(1,Math.max(0,(3.65-depth)*3)));
-    card.style.zIndex=String(Math.round((count-depth)*100));
-    card.style.pointerEvents=depth>3.3?'none':'auto';
-  });
-  const base=Math.floor(position), t=position-base, blend=t*t*(3-2*t);
-  const a=stageRGB[wrapStack(base)], b=stageRGB[wrapStack(base+1)];
-  stackWindow.style.backgroundColor='rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*blend)).join(',')+')';
+/* software stack — a roll of printed tape; scroll or drag to unspool it. Logos come from `software` above. */
+(()=>{
+const win=$('#stackWindow'), world=$('.stack-world'), roll=$('.stack-roll'), floor=$('.stack-floor'), circle=$('.stack-circle'),
+  shadow=$('.stack-sh path'), info=$('.stack-info'), nameEl=$('.stack-name'), countEl=$('.stack-count span'), btn=$('#stackToggle');
+const R=150, TH=168, PITCH=190, K=10, SW=PITCH/K, RR=R+1.5, A=830;
+const ROLES=['Motion · Compositing','Editing · Rhythm · Sound','Photoshop · Illustrator · More','Interface · Systems','3D · Modelling · Render','Interactive Animation','3D · Motion · Lookdev','Animation On The Web','Live Sites · Interaction'];
+/* tape order: a number is a tool from `software`, an array is a filler square */
+const SEQ=[['dot'],0,1,2,['Made','In Motion','grey'],3,4,['dot'],5,6,['Prasoon','Agrawal','paper'],7,8,['09','Tools','red']];
+const L=SEQ.length*PITCH, ROMAN='I II III IV V VI VII VIII IX X XI XII XIII XIV'.split(' ');
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), mod=(a,b)=>((a%b)+b)%b, smooth=(a,b,v)=>{const x=clamp((v-a)/(b-a),0,1);return x*x*(3-2*x);};
+
+/* roll: stacked discs give it real thickness */
+for(let i=0;i<29;i++){
+  const l=document.createElement('div');l.className='stack-layer';
+  l.style.cssText=`transform:translateZ(${TH/2-i*TH/28}px);--p:${i%2?'#e3dfd7':'#ece8e0'}`;
+  if(i===0)l.innerHTML='<div class="stack-face">'+[...Array(8)].map((_,q)=>`<i style="background:${['#ad0002','#080808','#a9a9a9','#080808'][q%4]};transform:rotate(${q*45}deg) translateY(-${R*.74}px)"></i>`).join('')+'</div>';
+  roll.appendChild(l);
 }
-function sizeStack(){stackWidth=stackCards[0].offsetWidth;drawStack(stackPosition);}
-function startStack(){
-  if(!stackFrame&&!document.hidden&&(stackManual||stackVisible&&!stackPaused)){
-    lastStackTime=0;stackFrame=requestAnimationFrame(tickStack);
-  }
-}
-function tickStack(now){
-  stackFrame=0;
-  const dt=lastStackTime?Math.min(now-lastStackTime,50):0;lastStackTime=now;
-  if(stackManual){
-    const t=Math.min(1,(now-stackManual.start)/550);
-    stackPosition=stackManual.from+(stackManual.to-stackManual.from)*t*t*(3-2*t);
-    if(t===1){stackPosition=wrapStack(stackPosition);stackManual=null;}
-  }else if(stackVisible&&!stackPaused&&!document.hidden){
-    stackPosition=wrapStack(stackPosition+dt/2300); // constant motion, no waiting between cards
-  }
-  drawStack(stackPosition);
-  if(!document.hidden&&(stackManual||stackVisible&&!stackPaused))stackFrame=requestAnimationFrame(tickStack);
-}
-function moveStack(delta){
-  const from=stackPosition,to=Math.round(from)+delta;
-  if(calm){stackPosition=wrapStack(to);drawStack(stackPosition);return;}
-  stackManual={from,to,start:performance.now()};startStack();
-}
-let swipeStart=null,swipeTime=0;
-stackWindow.addEventListener('touchstart',e=>{swipeStart=e.touches[0].clientX;},{passive:true});
-stackWindow.addEventListener('touchend',e=>{
-  if(swipeStart===null)return;const dx=e.changedTouches[0].clientX-swipeStart;swipeStart=null;
-  if(Math.abs(dx)>40){swipeTime=performance.now();moveStack(dx<0?1:-1);}
-},{passive:true});
-stackWindow.addEventListener('touchcancel',()=>{swipeStart=null;},{passive:true});
-stackCards.forEach((card,i)=>card.addEventListener('click',()=>{
-  if(swipeTime&&performance.now()-swipeTime<400)return;
-  moveStack(Math.round(stackDistance(i,Math.round(stackPosition))));
-}));
-$('#stackPrev').onclick=()=>moveStack(-1);
-$('#stackNext').onclick=()=>moveStack(1);
-$('#stackToggle').onclick=()=>{
-  stackPaused=!stackPaused;
-  $('#stackToggle').textContent=stackPaused?'▶':'Ⅱ';
-  $('#stackToggle').setAttribute('aria-pressed',String(stackPaused));
-  $('#stackToggle').setAttribute('aria-label',stackPaused?'Resume software carousel':'Pause software carousel');
-  startStack();
+const face=roll.querySelector('.stack-face');
+
+/* tape: every printed square is cut into thin slices so it can bend round the roll */
+const art=(it,n)=>{
+  const body=typeof it==='number'
+    ?`<div class="st-pt"><i>${String(it+1).padStart(2,'0')}</i><svg viewBox="0 0 24 24"><path fill="${software[it][1]}" d="${software[it][2]}"/></svg><b>${software[it][0]}</b></div>`
+    :it[0]==='dot'?'<div class="st-pt paper"><i>REC</i><em></em><b>On air</b></div>'
+    :`<div class="st-pt ${it[2]}"><i>—</i><p>${it[0]}<br>${it[1]}</p></div>`;
+  return `<div class="st-art">${body}<span>${ROMAN[n]}</span></div>`;
 };
-new IntersectionObserver(([entry])=>{stackVisible=entry.isIntersecting;startStack();},{threshold:0}).observe(stackWindow);
-document.addEventListener('visibilitychange',startStack);
-addEventListener('resize',sizeStack);sizeStack();
+const slices=[];
+SEQ.forEach((it,n)=>{const h=art(it,n);for(let j=0;j<K;j++){
+  const el=document.createElement('div');el.className='stack-sl';el.innerHTML=h;el.dataset.n=n;
+  el.style.cssText=`width:${SW+2}px;left:${-(SW+2)/2}px`;floor.appendChild(el);
+  slices.push({el,art:el.firstChild,n,j,m:null});
+}});
+
+let W,H,s,x0,y0,off=640,paused=calm,drag=false,px=0,dragV=0,sv=0,skew=0,lastY=scrollY,last=0,t=0,running=false,raf=0,tiltX=0,tiltY=0,tx=0,ty=0,hover=-1,active=-1;
+const lift=SEQ.map(()=>0);
+const wave=d=>calm?0:smooth(40,620,d)*(Math.sin(d*.0042-t*.9)*26+Math.sin(d*.011+t*1.4)*6);
+const slope=d=>calm?0:smooth(40,620,d)*(Math.cos(d*.0042-t*.9)*.0042*26+Math.cos(d*.011+t*1.4)*.011*6);
+
+function fitName(){
+  nameEl.style.fontSize='100px';
+  nameEl.style.fontSize=Math.min(clamp(innerWidth*.09,38,150),100*nameEl.clientWidth/nameEl.scrollWidth)+'px';
+}
+function show(i){
+  if(i===active)return;active=i;
+  nameEl.innerHTML=[...software[i][0]].map((c,k)=>`<span style="animation-delay:${k*24}ms">${c===' '?'&nbsp;':c}</span>`).join('');
+  info.innerHTML=`<b>${String(i+1).padStart(2,'0')}</b> / 09 &nbsp; ${ROLES[i]}`;fitName();
+}
+function measure(){
+  W=win.clientWidth;H=win.clientHeight;s=clamp(Math.min(W/1500,H/640),.5,1.15);
+  x0=W*(W<700?.3:.23);y0=H*(W<700?.52:.6);const d=520*s;
+  circle.style.cssText=`width:${d}px;height:${d}px;transform:translate(${x0-d*.22}px,${y0-R*s*2.3-d*.1}px)`;fitName();
+}
+
+function frame(now){
+  raf=0;if(!running)return;
+  const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
+  const y=scrollY,dy=y-lastY;lastY=y;
+  if(Math.abs(dy)<600)off+=dy*.9;                       // scrolling unspools the tape
+  sv+=(dy/Math.max(dt,.001)-sv)*.12;
+  if(!paused)off+=38*dt;                                // slow idle drift
+  if(!drag){off+=dragV*dt;dragV*=Math.pow(.03,dt);}     // drag inertia
+  tiltX+=(tx-tiltX)*.06;tiltY+=(ty-tiltY)*.06;
+  skew+=((calm?0:clamp(sv*-.004,-12,12))-skew)*.2;
+  world.style.transform=`translate3d(${x0}px,${y0}px,0) scale(${s}) rotateX(${-35+tiltX}deg) rotateY(${tiltY-6}deg)`;
+  floor.style.transform=`rotateX(90deg) skewX(${skew}deg)`;
+  face.style.transform=`rotate(${-off/RR}rad)`;
+  lift.forEach((v,n)=>lift[n]+=((hover===n?46:0)-v)*.14);
+  let best=-1,bd=1e9;const mid=(W-x0)/s/2;
+  slices.forEach(sl=>{
+    const d=mod(sl.n*PITCH+(sl.j-(K-1)/2)*SW+PITCH/2+off+A,L)-A, wrapped=d<0;
+    if(sl.j===K>>1&&typeof SEQ[sl.n]==='number'&&d>120&&Math.abs(d-mid)<bd){bd=Math.abs(d-mid);best=SEQ[sl.n];}
+    if(!wrapped){
+      const z=.5+lift[sl.n]+(calm?0:Math.max(0,Math.sin(d*.0065-t*1.3))*9*smooth(40,620,d));
+      sl.el.style.visibility='';
+      sl.el.style.transform=`translate3d(${d}px,${wave(d)}px,${z}px) rotateZ(${Math.atan(slope(d))}rad)`;
+    }else{
+      const phi=-d/RR;                                  // past the roll's far side: hide
+      if(phi>5.35){sl.el.style.visibility='hidden';return;}
+      sl.el.style.visibility='';
+      sl.el.style.transform=`translate3d(${-RR*Math.sin(phi)}px,0,${RR*(1-Math.cos(phi))}px) rotateY(${phi+Math.PI}rad)`;
+    }
+    if(sl.m!==wrapped){sl.m=wrapped;sl.art.style.transform=`translateX(${-((wrapped?K-1-sl.j:sl.j)*SW-1)}px)`;}
+  });
+  let p='';for(let d=0;d<=2200;d+=100)p+=(d?'L':'M')+d+' '+wave(d)+' ';
+  shadow.setAttribute('d',p);                           // ground shadow follows the wave
+  show(hover>=0&&typeof SEQ[hover]==='number'?SEQ[hover]:best>=0?best:active);
+  countEl.textContent=String(Math.floor(Math.abs(off)/4)%10000).padStart(4,'0');
+  raf=requestAnimationFrame(frame);
+}
+
+win.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;dragV=0;win.setPointerCapture(e.pointerId);});
+win.addEventListener('pointermove',e=>{
+  const r=win.getBoundingClientRect();
+  if(!calm){ty=((e.clientX-r.left)/r.width-.5)*16;tx=((e.clientY-r.top)/r.height-.5)*6;}
+  if(drag){const dx=e.clientX-px;px=e.clientX;off-=dx/s;dragV+=(-dx/s/.016-dragV)*.35;}
+});
+const release=()=>{drag=false;};
+win.addEventListener('pointerup',release);win.addEventListener('pointercancel',release);
+win.addEventListener('pointerleave',()=>{hover=-1;tx=ty=0;});
+floor.addEventListener('pointerover',e=>{const sl=e.target.closest('.stack-sl');if(sl)hover=+sl.dataset.n;});
+floor.addEventListener('pointerleave',()=>{hover=-1;});
+btn.onclick=()=>{
+  paused=!paused;btn.textContent=paused?'▶':'Ⅱ';
+  btn.setAttribute('aria-pressed',String(paused));btn.setAttribute('aria-label',paused?'Resume tape':'Pause tape');
+};
+new IntersectionObserver(([e])=>{
+  running=e.isIntersecting;
+  if(running&&!raf){last=performance.now();lastY=scrollY;raf=requestAnimationFrame(frame);}
+},{rootMargin:'120px'}).observe(win);
+addEventListener('resize',measure);
+measure();
+})();
 
 /* big headings fill the width */
 function fit(el, box){ const cs=getComputedStyle(box); const w=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
   el.style.fontSize='100px'; el.style.fontSize=(100*w/el.scrollWidth)+'px'; return parseFloat(el.style.fontSize); }
 function fitAll(){
   fit($('#heroName'), $('.hero'));
-  fit($('#contactH'), $('.contact'));
 }
 document.fonts.ready.then(fitAll); addEventListener('resize',fitAll); fitAll();
 
