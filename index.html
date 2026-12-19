@@ -31,8 +31,8 @@ h2.t{margin:0;font-weight:500;font-size:3.6vw;line-height:1;letter-spacing:-.02e
 
 /* hero */
 .hero{position:relative;--hero-top:clamp(20px,3vw,52px);height:calc(17vw + var(--hero-top));padding:var(--hero-top) 1vw 0}
-.hero .clip{height:100%;overflow:hidden;position:relative;z-index:2}
-.hero .big{display:inline-block}
+.hero .clip{height:100%;overflow:visible;position:relative;z-index:2}
+.hero .big{display:inline-block;line-height:1}
 .dot{position:absolute;z-index:1;width:26vw;height:26vw;border-radius:50%;background:var(--red)}
 .hero .dot{left:61.4%;top:calc(2.2vw + var(--hero-top));margin-left:-13vw}
 
@@ -242,8 +242,8 @@ const CONFIG = {
   "aboutAlt": "I like turning ideas into visual stories through motion, 3D and design. Let’s connect about creative projects, collaborations or new ideas.",
   "est": "",
   "photoA": "photos/portf/prasoon_photo.jpeg",
-  "photoB": "",
-  "portrait": "photos/portf/prasoon_photo.jpeg",
+  "photoB": "photos/portf/prasoon_photo2.jpg",
+  "portrait": "photos/portf/prasoon_end.jpg",
   "email": "prasoon00700@gmail.com",
   "linkedin": "https://www.linkedin.com/in/prasoon-agrawal-01aaa42b7/",
   "instagram": "https://www.instagram.com/rendersbyprasoon/",
@@ -559,7 +559,7 @@ addEventListener('resize',sizeStack);sizeStack();
 function fit(el, box){ const cs=getComputedStyle(box); const w=box.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
   el.style.fontSize='100px'; el.style.fontSize=(100*w/el.scrollWidth)+'px'; return parseFloat(el.style.fontSize); }
 function fitAll(){
-  const fs=fit($('#heroName'), $('.hero')); $('#heroName').style.marginTop=(-fs*.1)+'px';
+  fit($('#heroName'), $('.hero'));
   fit($('#contactH'), $('.contact'));
 }
 document.fonts.ready.then(fitAll); addEventListener('resize',fitAll); fitAll();
